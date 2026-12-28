@@ -35,6 +35,10 @@ cc_library_static {
     stl: "none",
 
     cflags: [
+        // Runtime library: code generation can add calls into it after LTO
+        // (libcalls, __stack_chk_fail, _Unwind_Resume), and lld cannot pull
+        // bitcode archive members in then. Keep it native.
+        "-fno-lto",
         "-Wno-unused-parameter",
         "-Werror",
     ],
